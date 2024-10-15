@@ -11,6 +11,14 @@ public class GridManger : MonoBehaviour
         CreateGrid();
         
     }
+    public Node GetNode(Vector2Int coordinates){
+      if(Grid.ContainsKey(coordinates)){
+        return Grid[coordinates];
+
+
+      }
+      return null;
+    }
 
     void CreateGrid()
     {

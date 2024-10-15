@@ -9,17 +9,22 @@ using TMPro;
 public class CoordinateLabler : MonoBehaviour
 {
    [SerializeField] Color defaultcolor=Color.white;
-        [SerializeField] Color  blockedcolor=Color.gray;
+  [SerializeField] Color  blockedcolor=Color.gray;
 
-   Waypoint waypoint;
-   
+   [SerializeField] Color Path=Color.yellow;
+  [SerializeField] Color  explored= new Color(1f,0.5f,0);
+
+
+  GridManger gridManager;   
    TextMeshPro label;
    Vector2Int coordinates =new Vector2Int();
+
     void Awake() {
 
+        gridManager=FindObjectOfType<GridManger>();
         label =GetComponent<TextMeshPro>();
-        waypoint=GetComponentInParent<Waypoint>();
         label.enabled=false;
+        
 
 
         DisplayCoordinates();
@@ -45,12 +50,25 @@ public class CoordinateLabler : MonoBehaviour
 
     void SetLableColor()
     {
-       if(waypoint.IsPlaceable)
-       {
-          label.color=defaultcolor;
+       if(gridManager==null){return;}
+
+       Node node= gridManager.GetNode(coordinates);
+      
+      if(node== null){return;}
+
+       if(node.isWalkable){
+         label.color=blockedcolor;
+
        }
+       else if (node.isPath){
+         label.color=Path;
+       }
+       else if( node.isExplored){
+         label.color=explored;
+       }
+
        else{
-          label.color=blockedcolor;
+          label.color=defaultcolor;
        }
     }
     void DisplayCoordinates()
