@@ -9,11 +9,11 @@ using TMPro;
 public class CoordinateLabler : MonoBehaviour
 {
    [SerializeField] Color defaultcolor=Color.white;
-  [SerializeField] Color  blockedcolor=Color.gray;
+  [SerializeField] Color  blockedcolor=Color.blue;
 
    [SerializeField] Color Path=Color.yellow;
   [SerializeField] Color  explored= new Color(1f,0.5f,0);
-
+  
 
   GridManager gridManager;   
    TextMeshPro label;
@@ -50,14 +50,17 @@ public class CoordinateLabler : MonoBehaviour
 
     void SetLableColor()
     {
-       if(gridManager==null){return;}
+       if(gridManager==null){
+       return;}
 
        Node node= gridManager.GetNode(coordinates);
       
-      if(node== null){return;}
+      if(node== null){
+      return;}
 
        if(node.isWalkable){
          label.color=blockedcolor;
+        
 
        }
        else if (node.isPath){
