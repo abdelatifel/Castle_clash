@@ -15,13 +15,13 @@ public class CoordinateLabler : MonoBehaviour
   [SerializeField] Color  explored= new Color(1f,0.5f,0);
 
 
-  GridManger gridManager;   
+  GridManager gridManager;   
    TextMeshPro label;
    Vector2Int coordinates =new Vector2Int();
 
     void Awake() {
 
-        gridManager=FindObjectOfType<GridManger>();
+        gridManager=FindObjectOfType<GridManager>();
         label =GetComponent<TextMeshPro>();
         label.enabled=false;
         

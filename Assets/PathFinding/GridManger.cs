@@ -2,18 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GridManger : MonoBehaviour
+public class GridManager : MonoBehaviour
 {
     [SerializeField] Vector2Int GridSize;
-    Dictionary<Vector2Int,Node> Grid=new Dictionary<Vector2Int,Node>();
+    Dictionary<Vector2Int,Node> _grid=new Dictionary<Vector2Int,Node>();
+    public Dictionary<Vector2Int,Node> grid{
+      get 
+      {
+        return _grid;
+      }
+    }
 
      void Awake() {
         CreateGrid();
         
     }
     public Node GetNode(Vector2Int coordinates){
-      if(Grid.ContainsKey(coordinates)){
-        return Grid[coordinates];
+      if(_grid.ContainsKey(coordinates)){
+        return _grid[coordinates];
 
 
       }
@@ -27,8 +33,8 @@ public class GridManger : MonoBehaviour
             for(int y=0;y<GridSize.y;y++)
             {
                 Vector2Int coordinates=new Vector2Int(x,y);
-                Grid.Add(coordinates,new Node(coordinates,true));
-                Debug.Log(Grid[coordinates].coordinates + " = " + Grid[coordinates].isWalkable);
+                _grid.Add(coordinates,new Node(coordinates,true));
+
             }
 
           }

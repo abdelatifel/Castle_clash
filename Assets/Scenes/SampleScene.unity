@@ -16996,6 +16996,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f7ab251192cf3c4daa485590b0da789, type: 3}
+--- !u!1 &1495177016 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8497851325421696683, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
+  m_PrefabInstance: {fileID: 3881426244328360172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1495177019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495177016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16be1752fc751d34f92f70fc1403ff44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CurrentSearchNode:
+    coordinates: {x: 0, y: 0}
+    isWalkable: 0
+    isExplored: 0
+    isPath: 0
 --- !u!1001 &1496748219
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18992,7 +19014,7 @@ GameObject:
   - component: {fileID: 1681643804}
   - component: {fileID: 1681643803}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: GridManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19010,11 +19032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f9029ae21b48b94e8943298cad71f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  node:
-    coordinates: {x: 1, y: 1}
-    isWalkable: 1
-    isExplored: 0
-    isPath: 0
+  GridSize: {x: 0, y: 0}
 --- !u!4 &1681643804
 Transform:
   m_ObjectHideFlags: 0
@@ -24523,7 +24541,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8497851325421696683, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1495177019}
   m_SourcePrefab: {fileID: 100100000, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
 --- !u!1001 &5643675854323041917
 PrefabInstance:
