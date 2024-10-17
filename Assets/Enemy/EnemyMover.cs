@@ -5,7 +5,7 @@ using UnityEngine;
 public class EnemyMover : MonoBehaviour
 {
 
-    [SerializeField] List<Waypoint> Path=new List<Waypoint>();
+    [SerializeField] List<Tile> Path=new List<Tile>();
     [SerializeField] [Range(0f,5f)]float Speed;
     // Start is called before the first frame update
     Enemy enemy;
@@ -30,7 +30,7 @@ public class EnemyMover : MonoBehaviour
     // Iterate over the children of the parentPath in their order in the hierarchy
     foreach (Transform waypoint in parentPath.transform)
       {
-        Path.Add(waypoint.GetComponent<Waypoint>());
+        Path.Add(waypoint.GetComponent<Tile>());
       }
       
 
@@ -43,7 +43,7 @@ public class EnemyMover : MonoBehaviour
 
     IEnumerator followpath()
     {
-        foreach (Waypoint var in Path)
+        foreach (Tile var in Path)
         {
           
           Vector3 satrtPosition=transform.position;

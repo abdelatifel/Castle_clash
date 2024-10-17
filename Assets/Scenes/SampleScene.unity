@@ -18992,7 +18992,7 @@ GameObject:
   - component: {fileID: 1681643804}
   - component: {fileID: 1681643803}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: GridManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19010,11 +19010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f9029ae21b48b94e8943298cad71f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  node:
-    coordinates: {x: 1, y: 1}
-    isWalkable: 1
-    isExplored: 0
-    isPath: 0
+  GridSize: {x: 5, y: 5}
 --- !u!4 &1681643804
 Transform:
   m_ObjectHideFlags: 0
@@ -24512,9 +24508,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3836256543093466910, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
+      propertyPath: DestinationCoordinates.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3836256543093466910, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
+      propertyPath: DestinationCoordinates.y
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5264486415774098404, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
       propertyPath: spawnTimer
-      value: 2.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8497851325421696683, guid: 98bf215f49f8aab4096cfdf8bde3b92f, type: 3}
       propertyPath: m_Name
