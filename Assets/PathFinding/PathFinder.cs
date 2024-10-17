@@ -4,10 +4,18 @@ using UnityEngine;
 
 public class PathFinder : MonoBehaviour
 {
-    [SerializeField] Node CurrentSearchNode;
+    [SerializeField] Vector2Int StartCoordinates;
+    [SerializeField] Vector2Int DestinationCoordinates;
+
+    Node StartNode;
+    Node DestinationNode;
+    Node CurrentSearchNode;
+    
+    Queue<Node> frontier= new Queue<Node>();
+    Dictionary<Vector2Int,Node> reached= new Dictionary<Vector2Int,Node>();
     Vector2Int[] Directions= {Vector2Int.right ,Vector2Int.left ,Vector2Int.up, Vector2Int.down};
     GridManager gridManger;
-    Dictionary<Vector2Int,Node> grid;
+    Dictionary<Vector2Int,Node> grid = new Dictionary<Vector2Int, Node>();
 
     void Awake()
     {
@@ -16,31 +24,80 @@ public class PathFinder : MonoBehaviour
         {
             grid=gridManger.grid;
         }
+      
     }
     void Start()
     {
-        ExploreNeighbors();
+          StartNode = grid[StartCoordinates]; // Get from the grid
+        DestinationNode = grid[DestinationCoordinates];
+        BreadthFirstSearch();
+          BuildPath();
     }
 
     void ExploreNeighbors(){
-        List<Node > nieghbors = new List<Node>();
+        List<Node > neighbors = new List<Node>();
         foreach(Vector2Int Direction in Directions){
 
             Vector2Int neighbors_coord = CurrentSearchNode.coordinates + Direction;
 
-            if(grid.ContainsKey(neighbors_coord)){
-                nieghbors.Add(grid[neighbors_coord]);
+            if(grid.ContainsKey(neighbors_coord))
+            {
+                neighbors.Add(grid[neighbors_coord]);
 
-                //ToDo : remove after test;
-
-                 grid[neighbors_coord].isExplored=true;
-                 grid[CurrentSearchNode.coordinates].isPath=true;
+                
             }
+        }
+
+        foreach(Node neighbor in neighbors)
+        {
+            if(!reached.ContainsKey(neighbor.coordinates) && neighbor.isWalkable)
+            {
+                neighbor.conectedToPath=CurrentSearchNode;
+                reached.Add(neighbor.coordinates,neighbor);
+                frontier.Enqueue(neighbor);
+            }
+        }
 
 
+    }
 
+    void BreadthFirstSearch()
+    {
+        bool isrunning=true;
+        frontier.Enqueue(StartNode);
+        reached.Add(StartCoordinates,StartNode);
 
+        while(frontier.Count>0 && isrunning){
+            CurrentSearchNode=frontier.Dequeue(); 
+            CurrentSearchNode.isExplored=true;
+            ExploreNeighbors();
+            if(CurrentSearchNode.coordinates ==DestinationCoordinates)
+            {
+                isrunning=false;
+            }
         }
     }
+
+    List<Node> BuildPath()
+    {
+        List<Node> Path=new List<Node>();
+        Node currentNode = DestinationNode;
+
+        Path.Add(currentNode);
+        currentNode.isPath=true;
+
+        while(currentNode.conectedToPath != null)
+        {
+           currentNode = currentNode.conectedToPath;
+            Path.Add(currentNode);
+            currentNode.isPath=true;
+        }
+        Path.Reverse();
+
+        return Path;
+
+    }
+    
+    
 
 }

@@ -9,10 +9,10 @@ using TMPro;
 public class CoordinateLabler : MonoBehaviour
 {
    [SerializeField] Color defaultcolor=Color.white;
-  [SerializeField] Color  blockedcolor=Color.blue;
+  [SerializeField] Color  blockedcolor=Color.grey;
 
    [SerializeField] Color Path=Color.yellow;
-  [SerializeField] Color  explored= new Color(1f,0.5f,0);
+  [SerializeField] Color  explored= new Color(1f,0.5f,0,1);
   
 
   GridManager gridManager;   
@@ -58,7 +58,7 @@ public class CoordinateLabler : MonoBehaviour
       if(node== null){
       return;}
 
-       if(node.isWalkable){
+       if(!node.isWalkable){
          label.color=blockedcolor;
         
 
