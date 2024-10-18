@@ -28,10 +28,17 @@ public class PathFinder : MonoBehaviour
     }
     void Start()
     {
-          StartNode = grid[StartCoordinates]; // Get from the grid
-        DestinationNode = grid[DestinationCoordinates];
-        BreadthFirstSearch();
-          BuildPath();
+          StartNode = gridManger.grid[StartCoordinates]; 
+        DestinationNode = gridManger.grid[DestinationCoordinates];
+        
+    }
+
+    public List<Node> GetNewPath()
+    {
+        gridManger.ResetPath();
+         BreadthFirstSearch();
+         return BuildPath();
+
     }
 
     void ExploreNeighbors(){
@@ -63,7 +70,11 @@ public class PathFinder : MonoBehaviour
 
     void BreadthFirstSearch()
     {
+        frontier.Clear();
+        reached.Clear();
+
         bool isrunning=true;
+        
         frontier.Enqueue(StartNode);
         reached.Add(StartCoordinates,StartNode);
 
@@ -98,6 +109,27 @@ public class PathFinder : MonoBehaviour
 
     }
     
+    public bool WillBlockPath(Vector2Int coordinates)
+    {
+      if(grid.ContainsKey(coordinates))
+      {
+        bool previousState= grid[coordinates].isWalkable;
+
+        grid[coordinates].isWalkable=false;
+        List<Node> NewPath = GetNewPath();
+        grid[coordinates].isWalkable=previousState;
+
+        if(NewPath.Count<=1)
+        {
+            GetNewPath();
+            return true;
+        }
+      }
+
+      return false;
+
+
+    }
     
 
 }
