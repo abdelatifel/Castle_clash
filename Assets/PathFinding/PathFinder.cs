@@ -38,8 +38,9 @@ public class PathFinder : MonoBehaviour
     }
     void Start()
     {
-          
-        GetNewPath();
+          StartNode = gridManger.grid[StartCoordinates]; 
+        DestinationNode = gridManger.grid[DestinationCoordinates];
+        
     }
 
     public List<Node> GetNewPath()
@@ -80,7 +81,7 @@ public class PathFinder : MonoBehaviour
     void BreadthFirstSearch()
     {
         bool isrunning=true;
-         
+        
         frontier.Enqueue(StartNode);
         reached.Add(StartCoordinates,StartNode);
 
