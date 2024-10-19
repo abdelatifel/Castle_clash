@@ -5,12 +5,17 @@ using UnityEngine;
 public class EnemyMover : MonoBehaviour
 {
 
-    [SerializeField] List<Tile> Path=new List<Tile>();
     [SerializeField] [Range(0f,5f)]float Speed;
-    // Start is called before the first frame update
+
+    List<Node> Path=new List<Node>();
     Enemy enemy;
-    void Start(){    
-      enemy=GetComponent<Enemy>();  
+    GridManager gridManager;
+    PathFinder pathFinder;
+
+    void Awake(){    
+      enemy=GetComponent<Enemy>();
+      gridManager=FindObjectOfType<GridManager>();
+      pathFinder= FindObjectOfType<PathFinder>();
     }
     void OnEnable()
     {
@@ -20,18 +25,14 @@ public class EnemyMover : MonoBehaviour
     }
     void ReturnToStart()
     {
-      transform.position=Path[0].transform.position;
+      transform.position = gridManager.GetPositionFromCoordinates(pathFinder.startcoordinates);
     }
     void FindPath(){
 
       Path.Clear();
-       GameObject parentPath = GameObject.FindWithTag("pathParent");
-    
-    // Iterate over the children of the parentPath in their order in the hierarchy
-    foreach (Transform waypoint in parentPath.transform)
-      {
-        Path.Add(waypoint.GetComponent<Tile>());
-      }
+      Path = pathFinder.GetNewPath();
+
+      
       
 
     }
@@ -43,11 +44,11 @@ public class EnemyMover : MonoBehaviour
 
     IEnumerator followpath()
     {
-        foreach (Tile var in Path)
+      for(int i=0;i<pathFinder.Count;i++)
         {
           
           Vector3 satrtPosition=transform.position;
-          Vector3 endPosition= var.transform.position;
+          Vector3 endPosition=  gridManager.GetPositionFromCoordinates(path[i].coordinates);
 
           float travelpercentage=0f;
           transform.LookAt(endPosition);

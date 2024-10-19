@@ -5,7 +5,12 @@ using UnityEngine;
 public class PathFinder : MonoBehaviour
 {
     [SerializeField] Vector2Int StartCoordinates;
+
+    public startcoordinates{get{return StartCoordinates;}}
+
     [SerializeField] Vector2Int DestinationCoordinates;
+
+    public destinationCoordinates{get{ return DestinationCoordinates;}}
 
     Node StartNode;
     Node DestinationNode;
@@ -23,14 +28,18 @@ public class PathFinder : MonoBehaviour
         if(gridManger!=null)
         {
             grid=gridManger.grid;
+            StartNode = gridManger.grid[StartCoordinates]; 
+            DestinationNode = gridManger.grid[DestinationCoordinates];
+            StartNode.isWalkable=true;
+            DestinationNode.isWalkable=true;
+            
         }
       
     }
     void Start()
     {
-          StartNode = gridManger.grid[StartCoordinates]; 
-        DestinationNode = gridManger.grid[DestinationCoordinates];
-        
+          
+        GetNewPath();
     }
 
     public List<Node> GetNewPath()
@@ -74,7 +83,7 @@ public class PathFinder : MonoBehaviour
         reached.Clear();
 
         bool isrunning=true;
-        
+         
         frontier.Enqueue(StartNode);
         reached.Add(StartCoordinates,StartNode);
 
