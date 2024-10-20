@@ -2,70 +2,71 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(Enemy))]
 public class EnemyMover : MonoBehaviour
 {
+    [SerializeField] List<Tile> path = new List<Tile>();
+    [SerializeField] [Range(0f, 5f)] float speed = 1f; 
 
-    [SerializeField] [Range(0f,5f)]float Speed;
-
-    List<Node> Path=new List<Node>();
     Enemy enemy;
-    GridManager gridManager;
-    PathFinder pathFinder;
 
-    void Awake(){    
-      enemy=GetComponent<Enemy>();
-      gridManager=FindObjectOfType<GridManager>();
-      pathFinder= FindObjectOfType<PathFinder>();
-    }
     void OnEnable()
     {
-       FindPath();
-       ReturnToStart();
-       StartCoroutine( followpath());
+        FindPath();
+        ReturnToStart();
+        StartCoroutine(FollowPath());
     }
+
+    void Start()
+    {
+        enemy = GetComponent<Enemy>();
+    }
+
+    void FindPath()
+    {
+        path.Clear();
+
+        GameObject[] tiles = GameObject.FindGameObjectsWithTag("Path");
+
+        foreach(GameObject tile in tiles) 
+        {
+            Tile waypoint = tile.GetComponent<Tile>();
+
+            if(waypoint != null)
+            {
+                path.Add(waypoint);
+            }
+        }
+    }
+
     void ReturnToStart()
     {
-      transform.position = gridManager.GetPositionFromCoordinates(pathFinder.startcoordinates);
-    }
-    void FindPath(){
-
-      Path.Clear();
-      Path = pathFinder.GetNewPath();
-
-      
-      
-
-    }
-    void FinishPath(){
-       enemy.Stealgold();
-
-       gameObject.SetActive(false);
+        transform.position = path[0].transform.position;
     }
 
-    IEnumerator followpath()
+    void FinishPath()
     {
-      for(int i=0;i<pathFinder.Count;i++)
-        {
-          
-          Vector3 satrtPosition=transform.position;
-          Vector3 endPosition=  gridManager.GetPositionFromCoordinates(path[i].coordinates);
-
-          float travelpercentage=0f;
-          transform.LookAt(endPosition);
-
-          while(travelpercentage<1)
-          {
-            travelpercentage+=Time.deltaTime *Speed 
-            ;
-
-           transform.position= Vector3.Lerp(satrtPosition,endPosition,travelpercentage);
-           yield return   new WaitForEndOfFrame();
-          }
-        
-            
-        }
-        FinishPath();
-      
+        enemy.StealGold();
+        gameObject.SetActive(false);
     }
-    
+
+    IEnumerator FollowPath() 
+    {
+        foreach(Tile waypoint in path) 
+        {
+            Vector3 startPosition = transform.position;
+            Vector3 endPosition = waypoint.transform.position;
+            float travelPercent = 0f;
+
+            transform.LookAt(endPosition);
+
+            while(travelPercent < 1f) {
+                travelPercent += Time.deltaTime * speed;
+                transform.position = Vector3.Lerp(startPosition, endPosition, travelPercent);
+                yield return new WaitForEndOfFrame();
+            }
+        }
+
+        FinishPath();
+    }
 }

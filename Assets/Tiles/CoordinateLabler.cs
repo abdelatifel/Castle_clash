@@ -3,94 +3,84 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-
 [ExecuteAlways]
 [RequireComponent(typeof(TextMeshPro))]
-public class CoordinateLabler : MonoBehaviour
+public class CoordinateLabeler : MonoBehaviour
 {
-   [SerializeField] Color defaultcolor=Color.white;
-  [SerializeField] Color  blockedcolor=Color.grey;
+    [SerializeField] Color defaultColor = Color.white;
+    [SerializeField] Color blockedColor = Color.gray;
+    [SerializeField] Color exploredColor = Color.yellow;
+    [SerializeField] Color pathColor = new Color(1f, 0.5f, 0f);
 
-   [SerializeField] Color Path=Color.yellow;
-  [SerializeField] Color  explored= new Color(1f,0.5f,0,1);
-  
-
-  GridManager gridManager;   
-   TextMeshPro label;
-   Vector2Int coordinates =new Vector2Int();
+    TextMeshPro label;
+    Vector2Int coordinates = new Vector2Int();
+    GridManager gridManager;
 
     void Awake() {
-
-        gridManager=FindObjectOfType<GridManager>();
-        label =GetComponent<TextMeshPro>();
-        label.enabled=false;
-        
-
+        gridManager = FindObjectOfType<GridManager>();
+        label = GetComponent<TextMeshPro>();
+        label.enabled = false;
 
         DisplayCoordinates();
-    
-   }
+    }
 
-   
-
-    
-    // Update is called once per frame
     void Update()
     {
-        if(!Application.isPlaying)
+       if(!Application.isPlaying)
+       {
+           DisplayCoordinates();
+           UpdateObjectName();
+           label.enabled = true;
+       }
+
+       SetLabelColor();
+       ToggleLabels();
+    }
+
+    void ToggleLabels()
+    {
+        if(Input.GetKeyDown(KeyCode.C))
         {
-         DisplayCoordinates();
-         UpdateObjectName();
-         label.enabled = true;
+            label.enabled = !label.IsActive();
         }
-        SetLableColor();
-        ToggleLabel();
     }
 
-
-    void SetLableColor()
+    void SetLabelColor()
     {
-       if(gridManager==null){
-       return;}
+        if(gridManager == null) { return; }
 
-       Node node= gridManager.GetNode(coordinates);
-      
-      if(node== null){
-      return;}
+        Node node = gridManager.GetNode(coordinates);
 
-       if(!node.isWalkable){
-         label.color=blockedcolor;
-        
+        if(node == null) { return; }
 
-       }
-       else if (node.isPath){
-         label.color=Path;
-       }
-       else if( node.isExplored){
-         label.color=explored;
-       }
-
-       else{
-          label.color=defaultcolor;
-       }
+        if(!node.isWalkable)
+        {
+            label.color = blockedColor;
+        }
+        else if(node.isPath)
+        {
+            label.color = pathColor;
+        }
+        else if(node.isExplored)
+        {
+            label.color = exploredColor;
+        }
+        else
+        {
+            label.color = defaultColor;
+        }
     }
-    void DisplayCoordinates()
+
+    void DisplayCoordinates() 
     {
-        coordinates.x=Mathf.RoundToInt(transform.parent.position.x/ UnityEditor.EditorSnapSettings.move.x);
-        coordinates.y=Mathf.RoundToInt(transform.parent.position.z/UnityEditor.EditorSnapSettings.move.z);
-        label.text= coordinates.x+ ";" + coordinates.y;
+        coordinates.x = Mathf.RoundToInt(transform.parent.position.x / UnityEditor.EditorSnapSettings.move.x);
+        coordinates.y = Mathf.RoundToInt(transform.parent.position.z / UnityEditor.EditorSnapSettings.move.z);
+
+        label.text = coordinates.x + "," + coordinates.y;
     }
 
-
-   void  UpdateObjectName()
-   {
-    transform.parent.name=coordinates.ToString();
-   }
-   void ToggleLabel()
-   {
-    if(Input.GetKeyDown(KeyCode.C))
+    void UpdateObjectName()
     {
-      label.enabled=!label.IsActive();
+        transform.parent.name = coordinates.ToString();
     }
-   }
 }

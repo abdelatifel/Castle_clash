@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1894677429929928369, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
       propertyPath: m_text
-      value: 0;0
+      value: 0,0
       objectReference: {fileID: 0}
     - target: {fileID: 1894677429929928369, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
       propertyPath: m_Enabled
@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4286611584
       objectReference: {fileID: 0}
+    - target: {fileID: 2009551875973650850, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
+      propertyPath: towerPrefab
+      value: 
+      objectReference: {fileID: -8573838999785818321, guid: 8a965e088bae16643aab3d07ccfd5e2e, type: 3}
     - target: {fileID: 2287055029067625407, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -75,6 +79,10 @@ PrefabInstance:
     - target: {fileID: 6946231530939419720, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
       propertyPath: m_Name
       value: tile_roadstraight90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6946231530939419720, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
+      propertyPath: m_TagString
+      value: pathParent
       objectReference: {fileID: 0}
     - target: {fileID: 7139344872667831348, guid: 9831dad8cd0491c428a007aed5793c3a, type: 3}
       propertyPath: m_LocalRotation.w
