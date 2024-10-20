@@ -20,7 +20,7 @@ public class Enemy : MonoBehaviour
         bank.Deposit(GoldReward);
     }
 
-    public void Stealgold()
+    public void StealGold()
     {
         if(bank==null){return;}
         bank.Withraw(GoldPenalty);

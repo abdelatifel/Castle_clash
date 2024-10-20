@@ -4,26 +4,41 @@ using UnityEngine;
 
 public class Tile : MonoBehaviour
 {
-    // Start is called before the first frame update
-    [SerializeField]  Tower prefabTower;
-
+    [SerializeField] Tower towerPrefab;
+    
     [SerializeField] bool isPlaceable;
-    public bool IsPlaceable{ get{   return isPlaceable;  } }
-        void  OnMouseOver() {
+    public bool IsPlaceable { get { return isPlaceable; } }
 
-            if(isPlaceable)
+    GridManager gridManager;
+    Pathfinder pathfinder;
+    Vector2Int coordinates = new Vector2Int();
+
+    void Awake()
+    {
+        gridManager = FindObjectOfType<GridManager>();
+        pathfinder = FindObjectOfType<Pathfinder>();
+    }
+
+    void Start()
+    {
+        if(gridManager != null)
+        {
+            coordinates = gridManager.GetCoordinatesFromPosition(transform.position);
+
+            if(!isPlaceable)
             {
-             bool isplaced= prefabTower.CreateTower(prefabTower,transform.position);
-               isPlaceable=!isplaced;
-               
- 
-               
-               
-
+                gridManager.BlockNode(coordinates);
             }
+        }
+    }
 
-
-       
-        
+    void OnMouseDown()
+    {
+        if(gridManager.GetNode(coordinates).isWalkable && !pathfinder.WillBlockPath(coordinates))
+        {
+            bool isPlaced = towerPrefab.CreateTower(towerPrefab, transform.position);
+            isPlaceable = !isPlaced;
+            gridManager.BlockNode(coordinates);
+        }
     }
 }
