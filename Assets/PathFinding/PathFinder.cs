@@ -24,13 +24,15 @@ public class Pathfinder : MonoBehaviour
         if(gridManager != null)
         {
             grid = gridManager.Grid;
+            startNode = gridManager.Grid[startCoordinates];
+            destinationNode = gridManager.Grid[destinationCoordinates];
+
         }
     }
 
     void Start()
     {
-        startNode = gridManager.Grid[startCoordinates];
-        destinationNode = gridManager.Grid[destinationCoordinates];
+         
 
         GetNewPath();
     }
@@ -69,6 +71,8 @@ public class Pathfinder : MonoBehaviour
 
     void BreadthFirstSearch()
     {
+        startNode.isWalkable=true;
+        destinationNode.isWalkable=true;
         frontier.Clear();
         reached.Clear();
 
