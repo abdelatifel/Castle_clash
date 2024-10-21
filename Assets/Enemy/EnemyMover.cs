@@ -26,9 +26,9 @@ public class EnemyMover : MonoBehaviour
     {
         path.Clear();
 
-        GameObject[] tiles = GameObject.FindGameObjectsWithTag("Path");
+        GameObject[] Tiles = GameObject.FindGameObjectsWithTag("pathParent");
 
-        foreach(GameObject tile in tiles) 
+        foreach(GameObject tile in Tiles) 
         {
             Tile waypoint = tile.GetComponent<Tile>();
 
