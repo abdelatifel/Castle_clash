@@ -36,8 +36,15 @@ public class Tile : MonoBehaviour
     {
         if(gridManager.GetNode(coordinates).isWalkable && !pathfinder.WillBlockPath(coordinates))
         {
-            bool isPlaced = towerPrefab.CreateTower(towerPrefab, transform.position);
-            isPlaceable = !isPlaced;
+            bool Succesful = towerPrefab.CreateTower(towerPrefab, transform.position);
+           
+           if(Succesful){
+
+                        gridManager.BlockNode(coordinates);
+                        pathfinder.NotifyMessage();
+
+
+           }
             gridManager.BlockNode(coordinates);
         }
     }
