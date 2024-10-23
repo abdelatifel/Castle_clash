@@ -69,7 +69,7 @@ public class Pathfinder : MonoBehaviour
         }
     }
 
-    void BreadthFirstSearch()
+    void BreadthFirstSearch(Vector2 coordinates)
     {
         startNode.isWalkable=true;
         destinationNode.isWalkable=true;
@@ -78,8 +78,8 @@ public class Pathfinder : MonoBehaviour
 
         bool isRunning = true;
 
-        frontier.Enqueue(startNode);
-        reached.Add(startCoordinates, startNode);
+        frontier.Enqueue(grid[coordinates]);
+        reached.Add(coordinates, grid[coordinates]);
 
         while(frontier.Count > 0 && isRunning)
         {
@@ -131,5 +131,11 @@ public class Pathfinder : MonoBehaviour
         }
 
         return false; 
+    }
+
+
+    public void NotifyMessage()
+    {
+        BroadCastMessage("Recalculate",SendMessageOptions.DontRequierReciever);
     }
 }
