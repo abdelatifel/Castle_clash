@@ -1,73 +1,105 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 
-public class GeneticAlgorithmManager : MonoBehaviour
+public class GeneticAlgorithm
 {
-    public List<EnemyGenes> population;
-    public int populationSize = 10;
-    public FitnessEvaluator fitnessEvaluator;
-    public List<Enemy> currentEnemies;
+    private int populationSize;
+    private int chromosomeLength;
+    private double crossoverRate;
+    private double mutationRate;
 
-    void Start()
+    private List<EnemyStats> population;
+
+    public GeneticAlgorithm(int populationSize, int chromosomeLength, double crossoverRate, double mutationRate)
     {
+        this.populationSize = populationSize;
+        this.chromosomeLength = chromosomeLength;
+        this.crossoverRate = crossoverRate;
+        this.mutationRate = mutationRate;
         InitializePopulation();
     }
 
-    void InitializePopulation()
+    public void InitializePopulation()
     {
-        population = new List<EnemyGenes>();
+        population = new List<EnemyStats>();
         for (int i = 0; i < populationSize; i++)
         {
-            population.Add(new EnemyGenes());
+            EnemyStats stats = new EnemyStats(
+                speed: Random.Range(0.2f, 0.7f), // Adjusted speed range for slower enemies
+                maxHitPoints: Random.Range(1, 10) // Random health
+            );
+            population.Add(stats);
         }
     }
 
-    public void EvolvePopulation()
+    public float CalculateFitness(EnemyStats enemy)
     {
-        List<float> fitnessScores = fitnessEvaluator.CalculateFitness(currentEnemies);
-        List<EnemyGenes> parents = SelectParents(fitnessScores);
-        CrossoverAndMutation(parents);
+        // Adjust this calculation to fit your game's requirements
+        return enemy.speed + enemy.maxHitPoints; // Example fitness calculation
     }
 
-    private List<EnemyGenes> SelectParents(List<float> fitnessScores)
+    public EnemyStats SelectParent(List<float> fitnessScores)
     {
-        List<EnemyGenes> selectedParents = new List<EnemyGenes>();
-
-        List<int> indices = fitnessScores.Select((score, idx) => idx)
-                          .OrderByDescending(idx => fitnessScores[idx])
-                          .Take(populationSize / 2)
-                          .ToList();
-
-        foreach (int index in indices)
+        float totalFitness = 0;
+        foreach (var fitness in fitnessScores)
         {
-            selectedParents.Add(population[index]);
+            totalFitness += fitness;
         }
 
-        return selectedParents;
+        float randomPoint = Random.Range(0f, totalFitness);
+        float cumulativeFitness = 0;
+
+        for (int i = 0; i < fitnessScores.Count; i++)
+        {
+            cumulativeFitness += fitnessScores[i];
+            if (cumulativeFitness >= randomPoint)
+            {
+                return population[i]; // Return selected parent
+            }
+        }
+
+        return population[population.Count - 1]; // Fallback
     }
 
-    private void CrossoverAndMutation(List<EnemyGenes> parents)
+    public (EnemyStats, EnemyStats) Crossover(EnemyStats parent1, EnemyStats parent2)
     {
-        population.Clear();
+        // Crossover logic; simple average method
+        EnemyStats offspring1 = new EnemyStats(
+            speed: (parent1.speed + parent2.speed) / 2,
+            maxHitPoints: (parent1.maxHitPoints + parent2.maxHitPoints) / 2
+        );
 
-        while (population.Count < populationSize)
+        EnemyStats offspring2 = new EnemyStats(
+            speed: (parent1.speed + parent2.speed) / 2,
+            maxHitPoints: (parent1.maxHitPoints + parent2.maxHitPoints) / 2
+        );
+
+        return (offspring1, offspring2);
+    }
+
+    public EnemyStats Mutate(EnemyStats enemy)
+    {
+        // Example mutation for speed
+        if (Random.value < (float)mutationRate)
         {
-            int parent1Index = Random.Range(0, parents.Count);
-            int parent2Index = Random.Range(0, parents.Count);
-
-            EnemyGenes parent1 = parents[parent1Index];
-            EnemyGenes parent2 = parents[parent2Index];
-
-            float newSpeed = Random.value > 0.5f ? parent1.speed : parent2.speed;
-            float newHealth = Random.value > 0.5f ? parent1.health : parent2.health;
-            float newResistance = Random.value > 0.5f ? parent1.resistance : parent2.resistance;
-
-            if (Random.value < 0.05f) newSpeed += Random.Range(-0.5f, 0.5f);
-            if (Random.value < 0.05f) newHealth += Random.Range(-10f, 10f);
-            if (Random.value < 0.05f) newResistance += Random.Range(-0.05f, 0.05f);
-
-            population.Add(new EnemyGenes(newSpeed, newHealth, newResistance));
+            enemy.speed += Random.Range(-0.1f, 0.1f); // Adjusted mutation range for speed
         }
+
+        // Example mutation for maxHitPoints
+        if (Random.value < (float)mutationRate)
+        {
+            enemy.maxHitPoints += Random.Range(-1, 2); // Range is -1 to 1
+        }
+
+        return enemy;
+    }
+
+    public List<EnemyStats> GetPopulation() => population;
+
+    public List<EnemyStats> GetInitialPopulation() => population; // Optional, if you want to track initial population
+
+    public void ReplacePopulation(List<EnemyStats> newPopulation)
+    {
+        population = newPopulation; // Replace the current population
     }
 }
